@@ -1,6 +1,6 @@
 #include "rclcpp/rclcpp.hpp"
 #include "dynamixel_workbench_toolbox/dynamixel_workbench.h"
-#include "kinematics/kinematics.hpp"
+#include "alfan_kinematics/alfan_kinematics.hpp"
 #include <vector>
 #include <string>
 
@@ -18,7 +18,8 @@ public:
         // Declare and get parameters
         this->declare_parameter<std::string>("port_name", "/dev/ttyUSB0");
         this->declare_parameter<long int>("baud_rate", 1000000);
-        this->declare_parameter<std::vector<uint8_t>>("dxl_ids", {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12});
+        // this->declare_parameter<std::vector<uint8_t>>("dxl_ids", {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12});
+        this->declare_parameter<std::vector<uint8_t>>("dxl_ids", {1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16});
         this->declare_parameter<std::vector<int64_t>>("default_position", {2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 1980, 2048});
 
         this->get_parameter("port_name", port_name);
@@ -137,7 +138,8 @@ public:
         double RAD2VALUE = (180.0 / M_PI) * (4095.0 / 360.0);
 
         for (size_t i = 0; i < dxl_ids.size(); i++) {
-            bool isReversedID = (dxl_ids[i] == 1) || (dxl_ids[i] == 2) || (dxl_ids[i] == 5) || (dxl_ids[i] == 7) || (dxl_ids[i] == 8) || (dxl_ids[i] == 9) || (dxl_ids[i] == 10);
+            // bool isReversedID = (dxl_ids[i] == 1) || (dxl_ids[i] == 2) || (dxl_ids[i] == 5) || (dxl_ids[i] == 7) || (dxl_ids[i] == 8) || (dxl_ids[i] == 9) || (dxl_ids[i] == 10);
+            bool isReversedID = (dxl_ids[i] == 1) || (dxl_ids[i] == 2) || (dxl_ids[i] == 5) || (dxl_ids[i] == 11) || (dxl_ids[i] == 12) || (dxl_ids[i] == 13) || (dxl_ids[i] == 14);
             int32_t goalValue = joint_angles(i) * RAD2VALUE;
 
             if (isReversedID) {
@@ -177,8 +179,8 @@ public:
         present_position = readPresentPosition();
         printPresentPosition(present_position);
  
-        Eigen::VectorXd anglesLeft = ks.computeIK(leftLegPosition, Leg::Left);
-        Eigen::VectorXd anglesRight = ks.computeIK(rightLegPosition, Leg::Right);
+        Eigen::VectorXd anglesLeft = ks.computeIK(leftLegPosition, Leg::LEFT);
+        Eigen::VectorXd anglesRight = ks.computeIK(rightLegPosition, Leg::RIGHT);
 
         Eigen::VectorXd angles = Eigen::VectorXd::Zero(dxl_ids.size());
         angles << anglesRight, anglesLeft;
@@ -245,33 +247,33 @@ int main(int argc, char** argv) {
     getchar();
     node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
 
-    // 2. 
-    RCLCPP_INFO(node->get_logger(), "\n!!! NEXT MOVE !!!");
-    getchar();
-    rightLegCoordinates = {0.0, 0.0, 2.0};
-    leftLegCoordinates = {0.0, 0.0, 2.0};
-    node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
+    // // 2. 
+    // RCLCPP_INFO(node->get_logger(), "\n!!! NEXT MOVE !!!");
+    // getchar();
+    // rightLegCoordinates = {0.0, 0.0, 2.0};
+    // leftLegCoordinates = {0.0, 0.0, 2.0};
+    // node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
 
-    // 3.
-    RCLCPP_INFO(node->get_logger(), "Press enter: move to DEFAULT POSITION...");
-    getchar();
-    rightLegCoordinates = {0.0, 3.0, 2.0};
-    leftLegCoordinates = {0.0, 3.0, 2.0};
-    node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
+    // // 3.
+    // RCLCPP_INFO(node->get_logger(), "Press enter: move to DEFAULT POSITION...");
+    // getchar();
+    // rightLegCoordinates = {0.0, 3.0, 2.0};
+    // leftLegCoordinates = {0.0, 3.0, 2.0};
+    // node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
 
-    // 4.
-    RCLCPP_INFO(node->get_logger(), "!!! NEXT MOVE !!!");
-    getchar();
-    rightLegCoordinates = {0.0, 0.0, 2.0};
-    leftLegCoordinates = {0.0, 0.0, 2.0};
-    node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
+    // // 4.
+    // RCLCPP_INFO(node->get_logger(), "!!! NEXT MOVE !!!");
+    // getchar();
+    // rightLegCoordinates = {0.0, 0.0, 2.0};
+    // leftLegCoordinates = {0.0, 0.0, 2.0};
+    // node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
 
-    // 5.
-    RCLCPP_INFO(node->get_logger(), "Press enter: move to DEFAULT POSITION...");
-    getchar();
-    rightLegCoordinates = {0.0, 0.0, 0.0};
-    leftLegCoordinates = {0.0, 0.0, 0.0};
-    node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
+    // // 5.
+    // RCLCPP_INFO(node->get_logger(), "Press enter: move to DEFAULT POSITION...");
+    // getchar();
+    // rightLegCoordinates = {0.0, 0.0, 0.0};
+    // leftLegCoordinates = {0.0, 0.0, 0.0};
+    // node->moveLeg(rightLegCoordinates, leftLegCoordinates, present_position, move_time, base_speed);
 
     // 6.
     RCLCPP_INFO(node->get_logger(), "Press enter to END move...");

@@ -181,7 +181,7 @@ void KinematicsSolver::initLinks(std::vector<Link>& uLINK) {
     // The position is set to the hip height, and the orientation is the identity matrix.
     // The joint axis is along the Z-axis.
     // The joint angle is initialized to 0.
-    uLINK[1] = { "BODY", 0, 2, 0,
+    uLINK[1] = { "BODY", 0, 2, 0, //17
                  Eigen::Vector3d(0, 0, HIP_HEIGHT),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d::Zero(),
@@ -193,37 +193,37 @@ void KinematicsSolver::initLinks(std::vector<Link>& uLINK) {
     // The position and orientation of each link are initialized based on the previous link.
     // The joint axes are set according to the type of joint (yaw, roll, pitch).
     // The joint angles are initialized to 0.
-    uLINK[2] = { "LHIP_YAW", 8, 3, 1,
+    uLINK[2] = { "LHIP_YAW", 8, 3, 1, //11
                  Eigen::Vector3d(0, HIP_OFFSET_Y, HIP_HEIGHT),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d(0, HIP_OFFSET_Y, 0),
                  Eigen::Vector3d::UnitZ(),
                  0 };
-    uLINK[3] = { "LHIP_ROLL", 0, 4, 2,
+    uLINK[3] = { "LHIP_ROLL", 0, 4, 2, //12
                  Eigen::Vector3d(0, HIP_OFFSET_Y, HIP_HEIGHT),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d::Zero(),
                  Eigen::Vector3d::UnitX(),
                  0 };
-    uLINK[4] = { "LHIP_PITCH", 0, 5, 3,
+    uLINK[4] = { "LHIP_PITCH", 0, 5, 3, //13
                  Eigen::Vector3d(0, HIP_OFFSET_Y, HIP_HEIGHT),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d::Zero(),
                  Eigen::Vector3d::UnitY(),
                  0 };
-    uLINK[5] = { "LKNEE", 0, 6, 4,
+    uLINK[5] = { "LKNEE", 0, 6, 4, //14
                  Eigen::Vector3d(0, HIP_OFFSET_Y, KNEE_HEIGHT),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d(0, 0, -THIGH_LENGTH),
                  Eigen::Vector3d::UnitY(),
                  0 };
-    uLINK[6] = { "LANKLE_PITCH", 0, 7, 5,
+    uLINK[6] = { "LANKLE_PITCH", 0, 7, 5, //15
                  Eigen::Vector3d(0, HIP_OFFSET_Y, 0),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d(0, 0, -SHIN_LENGTH),
                  Eigen::Vector3d::UnitY(),
                  0 };
-    uLINK[7] = { "LANKLE_ROLL", 0, 0, 6,
+    uLINK[7] = { "LANKLE_ROLL", 0, 0, 6, //16
                  Eigen::Vector3d(0, HIP_OFFSET_Y, 0),
                  Eigen::Matrix3d::Identity(),
                  Eigen::Vector3d(0, 0, 0),
@@ -235,37 +235,37 @@ void KinematicsSolver::initLinks(std::vector<Link>& uLINK) {
     // The position and orientation of each link are initialized based on the previous link.
     // The joint axes are set according to the type of joint (yaw, roll, pitch).
     // The joint angles are initialized to 0.
-    uLINK[8]  = { "RHIP_YAW", 0, 9, 1,
+    uLINK[8]  = { "RHIP_YAW", 0, 9, 1, //1
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, HIP_HEIGHT),
                   Eigen::Matrix3d::Identity(),
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, 0),
                   Eigen::Vector3d::UnitZ(),
                   0 };
-    uLINK[9]  = { "RHIP_ROLL", 0, 10, 8,
+    uLINK[9]  = { "RHIP_ROLL", 0, 10, 8, //2
                     Eigen::Vector3d(0, -HIP_OFFSET_Y, HIP_HEIGHT),
                     Eigen::Matrix3d::Identity(),
                     Eigen::Vector3d::Zero(),
                     Eigen::Vector3d::UnitX(),
                     0 };
-    uLINK[10] = { "RHIP_PITCH", 0, 11, 9,
+    uLINK[10] = { "RHIP_PITCH", 0, 11, 9, //3
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, HIP_HEIGHT),
                   Eigen::Matrix3d::Identity(),
                   Eigen::Vector3d::Zero(),
                   Eigen::Vector3d::UnitY(),
                   0 };
-    uLINK[11] = { "RKNEE", 0, 12, 10,
+    uLINK[11] = { "RKNEE", 0, 12, 10, //4
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, KNEE_HEIGHT),
                   Eigen::Matrix3d::Identity(),
                   Eigen::Vector3d(0, 0, -THIGH_LENGTH),
                   Eigen::Vector3d::UnitY(),
                   0 };
-    uLINK[12] = { "RANKLE_PITCH", 0, 13, 11,
+    uLINK[12] = { "RANKLE_PITCH", 0, 13, 11, //5
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, 0),
                   Eigen::Matrix3d::Identity(),
                   Eigen::Vector3d(0, 0, -SHIN_LENGTH),
                   Eigen::Vector3d::UnitY(),
                   0 };
-    uLINK[13] = { "RANKLE_ROLL", 0, 0, 12,
+    uLINK[13] = { "RANKLE_ROLL", 0, 0, 12, //6
                   Eigen::Vector3d(0, -HIP_OFFSET_Y, 0),
                   Eigen::Matrix3d::Identity(),
                   Eigen::Vector3d(0, 0, 0),
